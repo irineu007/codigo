@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfólio profissional de João Victor — projetos reais, avaliações de clientes e experiências em BI, operações e criação." />
+  <title>João Victor | Portfólio Profissional</title>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --bg2:#0a0f1a;
+      --card:#0f1a2b;
+      --text:#e8edf7;
+      --muted:#a9b4c7;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 24px 60px rgba(0,0,0,.45);
+      --shadow2: 0 10px 25px rgba(0,0,0,.25);
+      --radius: 18px;
+      --radius2: 26px;
+      --accent:#7c5cff;
+      --accent2:#2ee59d;
+      --accent3:#38bdf8;
+      --danger:#fb7185;
+
+      --max: 1120px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    html[data-theme="light"]{
+      --bg:#f6f7fb;
+      --bg2:#eef1f7;
+      --card:#ffffff;
+      --text:#0b1220;
+      --muted:#4b5568;
+      --line:rgba(10,15,26,.10);
+      --shadow: 0 24px 60px rgba(10,15,26,.12);
+      --shadow2: 0 10px 25px rgba(10,15,26,.10);
+      --accent:#5b5cff;
+      --accent2:#14b8a6;
+      --accent3:#0284c7;
+      --danger:#e11d48;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 15% 10%, rgba(124,92,255,.20), transparent 55%),
+        radial-gradient(900px 540px at 85% 15%, rgba(46,229,157,.14), transparent 55%),
+        radial-gradient(900px 540px at 65% 85%, rgba(56,189,248,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max), calc(100% - 48px)); margin:0 auto;}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background: linear-gradient(180deg, rgba(10,15,26,.78), rgba(10,15,26,.36));
+      border-bottom:1px solid var(--line);
+    }
+    html[data-theme="light"] .topbar{
+      background: linear-gradient(180deg, rgba(246,247,251,.85), rgba(246,247,251,.45));
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .mark{
+      width:38px;height:38px;border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 30% 35%, rgba(255,255,255,.95), rgba(255,255,255,.0) 60%),
+        linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark::after{
+      content:"";
+      position:absolute; inset:-40% -10%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: rotate(20deg);
+      animation: sheen 6s var(--ease) infinite;
+    }
+    @keyframes sheen{
+      0%,70%{ transform: translateX(-60%) rotate(20deg); opacity:0; }
+      78%{ opacity:.9; }
+      100%{ transform: translateX(60%) rotate(20deg); opacity:0; }
+    }
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-weight:500;
+      letter-spacing:.3px;
+      margin-top:2px;
+    }
+
+    .nav{
+      display:flex; align-items:center; gap:18px;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav a{padding:8px 10px; border-radius:12px; transition: background .2s var(--ease), color .2s var(--ease);}
+    .nav a:hover{background:rgba(124,92,255,.10); color:var(--text);}
+
+    .actions{display:flex; align-items:center; gap:10px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      height:40px; padding:0 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:700;
+      box-shadow: none;
+      transition: transform .15s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.12);}
+    .btn:active{transform: translateY(0px) scale(.99);}
+
+    .btn-primary{
+      border:1px solid rgba(124,92,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.28), rgba(46,229,157,.18));
+      box-shadow: 0 18px 40px rgba(124,92,255,.16);
+    }
+    .btn-primary:hover{background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(46,229,157,.22));}
+
+    .icon{
+      width:18px;height:18px; display:inline-block;
+      vertical-align:-3px;
+      fill: currentColor;
+    }
+
+    /* Hero */
+    .hero{padding: 56px 0 26px;}
+    .grid-hero{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    html[data-theme="light"] .card{ background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,1)); }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(700px 280px at 10% 10%, rgba(124,92,255,.18), transparent 65%),
+        radial-gradient(700px 280px at 90% 20%, rgba(46,229,157,.14), transparent 60%),
+        radial-gradient(700px 280px at 50% 100%, rgba(56,189,248,.12), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    html[data-theme="light"] .card::before{ opacity:.55; }
+
+    .hero-main{
+      padding:28px 28px 26px;
+      min-height: 320px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .tag{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-weight:700;
+      font-size:12px;
+      width: fit-content;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.15)), linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 18px rgba(124,92,255,.22);
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .subtitle{
+      margin: 10px 0 0;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height:1.6;
+    }
+
+    .hero-cta{
+      display:flex; flex-wrap:wrap;
+      gap:10px; margin-top: 16px;
+    }
+
+    .mini{
+      padding: 22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .mini h3{margin:0; font-size:16px; letter-spacing:-.2px}
+    .mini p{margin:0; color:var(--muted); line-height:1.55; font-size:14px}
+    .kpis{
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:4px;
+    }
+    .kpi{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .kpi strong{display:block; font-size:14px}
+    .kpi span{display:block; color:var(--muted); font-size:12px; margin-top:4px}
+
+    /* Sections */
+    section{padding: 22px 0;}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:14px;
+      margin-bottom: 14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.5;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .col-6{grid-column: span 6;}
+    .col-4{grid-column: span 4;}
+    .col-8{grid-column: span 8;}
+    .col-12{grid-column: span 12;}
+
+    .tile{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow2);
+      transition: transform .18s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+      position:relative;
+      overflow:hidden;
+    }
+    .tile:hover{
+      transform: translateY(-2px);
+      border-color: rgba(124,92,255,.32);
+      background: rgba(124,92,255,.06);
+    }
+    .tile h3{margin:0; font-size:15px; letter-spacing:-.2px}
+    .tile p{margin:8px 0 0; color:var(--muted); font-size:13.8px; line-height:1.55}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .pill{
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      padding:6px 10px;
+      border-radius: 999px;
+    }
+
+    /* badges (categoria + subcategoria) */
+    .badges{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top:12px;
+    }
+    .badge{
+      font-size:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      padding:7px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .badge .b-dot{
+      width:8px;height:8px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 18px rgba(124,92,255,.14);
+    }
+    .badge.alt .b-dot{
+      background: linear-gradient(135deg, var(--accent3), var(--accent2));
+    }
+
+    /* rating */
+    .meta{
+      margin-top: 12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 14px;
+      align-items:center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stars{
+      display:inline-flex; gap:2px; align-items:center;
+      color: #fbbf24;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    .meta strong{ color: var(--text); }
+
+    /* Timeline */
+    .timeline{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 150px 1fr;
+      gap:14px;
+      padding: 14px 14px;
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+    }
+    .when{
+      color:var(--muted);
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.3px;
+    }
+    .what strong{display:block; font-size:14px}
+    .what span{display:block; color:var(--muted); margin-top:4px; font-size:13px; line-height:1.5}
+
+    /* Testimonials */
+    .quote{
+      position:relative;
+      padding: 18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .quote::before{
+      content:"“";
+      position:absolute;
+      top:-14px; left:14px;
+      font-size:52px;
+      color: rgba(124,92,255,.35);
+      font-weight: 900;
+      line-height:1;
+    }
+    .quote p{
+      margin:0;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .quote .qmeta{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer{
+      padding: 34px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+    }
+    .footer-inner{
+      display:flex; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .footer-links{
+      display:flex; gap:14px; flex-wrap:wrap;
+    }
+    .footer-links a{color:var(--muted); font-weight:700}
+    .footer-links a:hover{color:var(--text)}
+
+    /* Utilities */
+    .muted{color:var(--muted)}
+    .divider{height:1px; background:var(--line); margin: 14px 0}
+    .sr-only{
+      position:absolute; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    /* Reveal animation */
+    .reveal{opacity:0; transform: translateY(10px); transition: opacity .55s var(--ease), transform .55s var(--ease);}
+    .reveal.on{opacity:1; transform: translateY(0);}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid-hero{grid-template-columns: 1fr; }
+      .item{grid-template-columns: 1fr;}
+      .nav{display:none;}
+    }
+    @media (max-width: 520px){
+      .container{width: calc(100% - 28px);}
+      .hero-main{padding:22px;}
+      .mini{padding:18px;}
+      .btn{height:38px}
+      .kpis{grid-template-columns: 1fr;}
+      .grid{gap:12px;}
+      .col-6,.col-4,.col-8{grid-column: span 12;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="#topo" aria-label="Voltar ao topo">
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            João Victor
+            <small>Administração • BI • Operações</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Navegação">
+          <a href="#sobre">Sobre</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn" id="themeBtn" type="button" aria-label="Alternar tema">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0 4a1 1 0 0 1-1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1ZM12 4a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1ZM4 13H3a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2Zm18 0h-1a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2ZM6.22 7.64a1 1 0 0 1-1.41 0L4.1 6.93a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41Zm13.68 13.68a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41ZM19.9 6.93l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 1 1 1.41 1.41ZM5.51 20.61l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 1 1 1.41 1.41Z"/>
+            </svg>
+            Tema
+          </button>
+
+          <a class="btn btn-primary" href="#contato">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/>
+            </svg>
+            Falar comigo
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="grid-hero">
+          <article class="card reveal">
+            <div class="hero-main">
+              <div>
+                <div class="tag">
+                  <span class="dot" aria-hidden="true"></span>
+                  Projetos reais • Avaliações 5 estrelas • Pronto para novas oportunidades
+                </div>
+
+                <h1>
+                  Portfólio <span style="color:var(--accent2)">premium</span> com foco em
+                  <span style="color:var(--accent3)">entrega</span> e <span style="color:var(--accent)">confiança</span>.
+                </h1>
+
+                <p class="subtitle">
+                  Profissional com experiência em projetos digitais e rotinas operacionais: entregas em design, testes de sistemas e criação de conteúdo,
+                  com histórico de avaliações máximas por clientes.
+                </p>
+
+                <div class="hero-cta">
+                  <a class="btn btn-primary" href="#projetos">Ver projetos reais</a>
+                  <a class="btn" href="#avaliacoes">Ver avaliações</a>
+                  <a class="btn" href="#contato">Contato</a>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="muted" style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+                <span style="display:inline-flex; align-items:center; gap:8px;">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.2 2.2Z"/>
+                  </svg>
+                  +55 (81) 97910-7899
+                </span>
+
+                <span style="display:inline-flex; align-items:center; gap:8px;">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/>
+                  </svg>
+                  joaovictor8922jv82@gmail.com
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="card reveal">
+            <div class="mini">
+              <div>
+                <h3>Resumo rápido</h3>
+                <p>
+                  Entregas digitais e suporte operacional: organização, execução com checklist, qualidade e comunicação clara com o cliente.
+                </p>
+              </div>
+
+              <div class="kpis">
+                <div class="kpi">
+                  <strong>Qualidade</strong>
+                  <span>Validação, checklist e padrão</span>
+                </div>
+                <div class="kpi">
+                  <strong>Entrega</strong>
+                  <span>Prazo, clareza e suporte</span>
+                </div>
+                <div class="kpi">
+                  <strong>Canva</strong>
+                  <span>Templates e organização</span>
+                </div>
+                <div class="kpi">
+                  <strong>Teste</strong>
+                  <span>Roteiro, print e feedback</span>
+                </div>
+              </div>
+
+              <a class="btn" href="#projetos">
+                Ver projetos reais
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 17l-5-5h10l-5 5Z"/>
+                </svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Sobre</h2>
+            <p>Um perfil profissional, objetivo e direto.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile col-8 reveal">
+            <h3>Perfil</h3>
+            <p>
+              Tenho experiência com projetos digitais e rotinas de execução/qualidade, atuando com organização, padronização e entrega.
+              Meu foco é manter comunicação clara com o cliente e transformar solicitações em resultados práticos.
+            </p>
+            <div class="pillrow">
+              <span class="pill">Organização</span>
+              <span class="pill">Processos</span>
+              <span class="pill">Qualidade</span>
+              <span class="pill">Entrega</span>
+            </div>
+          </div>
+
+          <div class="tile col-4 reveal">
+            <h3>Local & idiomas</h3>
+            <p><strong>Base:</strong> Palmares – PE</p>
+            <p><strong>Inglês:</strong> básico • <strong>Espanhol:</strong> intermediário</p>
+            <div class="divider"></div>
+            <p class="muted" style="margin:0">
+              Aberto a oportunidades remotas e presenciais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section id="especialidades">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Especialidades</h2>
+            <p>Como eu ajudo em projetos e operações.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile col-4 reveal">
+            <h3>Criação & Organização no Canva</h3>
+            <p>Templates modernos, variações de cor/fonte, estrutura por pastas e entrega pronta para vender ou publicar.</p>
+            <div class="pillrow">
+              <span class="pill">Design</span><span class="pill">Templates</span><span class="pill">Canva</span>
+            </div>
+          </div>
+
+          <div class="tile col-4 reveal">
+            <h3>Testes de sistemas</h3>
+            <p>Execução de roteiros, simulação de uso real, registro por print e feedback objetivo para correções rápidas.</p>
+            <div class="pillrow">
+              <span class="pill">QA</span><span class="pill">Chatbot</span><span class="pill">Relato de bugs</span>
+            </div>
+          </div>
+
+          <div class="tile col-4 reveal">
+            <h3>Conteúdo para redes sociais</h3>
+            <p>Peças + legendas com linguagem acessível, visual confiável e entrega editável.</p>
+            <div class="pillrow">
+              <span class="pill">Social</span><span class="pill">Copy</span><span class="pill">Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS (ATUALIZADO) -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Projetos reais concluídos</h2>
+            <p>Cases entregues com avaliações máximas.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- Projeto 1 -->
+          <article class="tile col-6 reveal">
+            <h3>Pack de Artes para Canva (Templates)</h3>
+            <p>
+              Criação de pack completo com layouts para posts e stories, design moderno e organização por pastas.
+              Entrega em formato editável no Canva com variações para personalização.
+            </p>
+
+            <div class="badges">
+              <span class="badge"><span class="b-dot"></span>Categoria: Design & Criação</span>
+              <span class="badge alt"><span class="b-dot"></span>Subcategoria: Design Gráfico</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">Canva</span>
+              <span class="pill">Templates</span>
+              <span class="pill">Instagram</span>
+            </div>
+
+            <div class="meta">
+              <span>Cliente: <strong>Januario A.</strong></span>
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span class="chip">Concluído</span>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="tile col-6 reveal">
+            <h3>Teste de Chatbot para Captação de Plantões</h3>
+            <p>
+              Teste funcional de aplicativo de chatbot com uso simultâneo: execução de roteiro, validação de abas,
+              registro de travamentos/erros e entrega de feedback para melhoria da robustez do app.
+            </p>
+
+            <div class="badges">
+              <span class="badge"><span class="b-dot"></span>Categoria: Web, Mobile & Software</span>
+              <span class="badge alt"><span class="b-dot"></span>Subcategoria: Teste de Software</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">QA</span>
+              <span class="pill">Chatbot</span>
+              <span class="pill">Roteiro</span>
+            </div>
+
+            <div class="meta">
+              <span>Cliente: <strong>Vitor C.</strong></span>
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span class="chip">Concluído</span>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="tile col-12 reveal">
+            <h3>Postagens para Redes Sociais (Advocacia)</h3>
+            <p>
+              Criação de artes e textos para Instagram/LinkedIn/Facebook com presença online profissional, linguagem confiável e entrega editável via Canva.
+              Conteúdo pensado para manter consistência visual e comunicação clara.
+            </p>
+
+            <div class="badges">
+              <span class="badge"><span class="b-dot"></span>Categoria: Design & Criação</span>
+              <span class="badge alt"><span class="b-dot"></span>Subcategoria: Design Gráfico</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">Canva</span>
+              <span class="pill">Social Media</span>
+              <span class="pill">Conteúdo</span>
+            </div>
+
+            <div class="meta">
+              <span>Cliente: <strong>Ivaneth G.</strong></span>
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span class="chip">Concluído</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES (NOVA SEÇÃO) -->
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Avaliações de clientes</h2>
+            <p>Prova social: satisfação e confiabilidade em entregas.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="quote col-4 reveal">
+            <p>
+              Entrega excelente, bem organizada e fácil de editar. O pack ficou moderno e pronto para uso.
+            </p>
+            <div class="qmeta">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span>— Januario A.</span>
+              <span class="chip">Design & Criação</span>
+            </div>
+          </div>
+
+          <div class="quote col-4 reveal">
+            <p>
+              Seguiu o roteiro direitinho, reportou erros com prints e ajudou a validar o sistema em uso real.
+            </p>
+            <div class="qmeta">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span>— Vitor C.</span>
+              <span class="chip">Teste de Software</span>
+            </div>
+          </div>
+
+          <div class="quote col-4 reveal">
+            <p>
+              Artes e textos com visual profissional. Entrega no Canva facilitou muito a postagem e padronização.
+            </p>
+            <div class="qmeta">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <span>— Ivaneth G.</span>
+              <span class="chip">Design Gráfico</span>
+            </div>
+          </div>
+
+          <div class="tile col-12 reveal">
+            <h3 style="margin:0;">Resumo de reputação</h3>
+            <p style="margin:8px 0 0;">
+              <strong>3 projetos concluídos</strong> • <span class="stars" aria-label="5 estrelas">★★★★★</span> <strong>5.0/5.0</strong> • entregas em design, conteúdo e testes.
+            </p>
+            <div class="pillrow">
+              <span class="pill">Comunicação clara</span>
+              <span class="pill">Entrega organizada</span>
+              <span class="pill">Foco em qualidade</span>
+              <span class="pill">Pontualidade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Experiência</h2>
+            <p>Uma linha do tempo limpa e profissional (edite como quiser).</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="item reveal">
+            <div class="when">2025</div>
+            <div class="what">
+              <strong>Projetos Freelance — Design / Testes / Conteúdo</strong>
+              <span>Entregas concluídas com avaliações máximas, focando organização, qualidade e comunicação com o cliente.</span>
+            </div>
+          </div>
+
+          <div class="item reveal">
+            <div class="when">2021 – 2024</div>
+            <div class="what">
+              <strong>Experiência operacional e administrativa</strong>
+              <span>Rotinas administrativas, organização de documentos e execução com padrão e método.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Contato</h2>
+            <p>Rápido e direto — pronto para contratar.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile col-6 reveal">
+            <h3>Vamos conversar</h3>
+            <p class="muted">
+              Me diga o que você precisa e eu retorno com um plano de entrega (prazo + proposta).
+            </p>
+            <div class="divider"></div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a class="btn btn-primary" href="mailto:joaovictor8922jv82@gmail.com?subject=Contato%20-%20Portf%C3%B3lio%20Jo%C3%A3o%20Victor">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/>
+                </svg>
+                Enviar e-mail
+              </a>
+
+              <a class="btn" target="_blank" rel="noopener"
+                 href="https://wa.me/5581979107899?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20falar%20sobre%20um%20projeto.">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.95 11.95 0 0 0 12.02 0C5.41.01.03 5.39 0 12c-.01 2.11.54 4.17 1.6 5.99L0 24l6.2-1.62A11.94 11.94 0 0 0 12 24h.01c6.61 0 11.99-5.39 12-12 .01-3.2-1.24-6.21-3.49-8.52ZM12.01 21.5h-.01c-1.8 0-3.56-.49-5.08-1.42l-.36-.21-3.68.96.98-3.59-.23-.37A9.47 9.47 0 0 1 2.5 12C2.52 6.77 6.79 2.5 12.02 2.5c2.53 0 4.9.98 6.69 2.77A9.4 9.4 0 0 1 21.5 12c-.02 5.23-4.29 9.5-9.49 9.5Zm5.5-7.13c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.57-.49-.49-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5s1.06 2.91 1.2 3.11c.15.2 2.09 3.2 5.06 4.48.71.3 1.26.48 1.69.62.71.23 1.35.2 1.86.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.31.17-1.42-.08-.11-.27-.17-.57-.32Z"/>
+                </svg>
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="tile col-6 reveal">
+            <h3>Links profissionais</h3>
+            <p class="muted">Se quiser, eu adiciono aqui seus links do LinkedIn e Portfólio principal.</p>
+            <div class="divider"></div>
+
+            <div class="pillrow">
+              <span class="pill">LinkedIn (colar link)</span>
+              <span class="pill">Portfólio (colar link)</span>
+              <span class="pill">Behance (colar link)</span>
+            </div>
+
+            <div class="divider"></div>
+            <p class="muted" style="margin:0; font-size:13px;">
+              Dica: coloque um link único tipo “link na bio” com tudo (WhatsApp, e-mail, Behance, drive).
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:var(--text);">João Victor</strong>
+          <span class="muted"> — Portfólio profissional</span>
+        </div>
+        <div class="footer-links">
+          <a href="#projetos">Projetos</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="muted" style="font-size:13px;">
+        © <span id="year"></span> • HTML/CSS puro (rápido, leve e profissional).
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+
+    function setTheme(theme){
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light' || saved === 'dark') setTheme(saved);
+
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Reveal on scroll
+    const els = [...document.querySelectorAll('.reveal')];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('on');
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
